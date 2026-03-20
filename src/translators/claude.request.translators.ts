@@ -2,9 +2,9 @@ import 'reflect-metadata';
 import {ClaudeMessageTranslator} from "./claude.message.translators";
 import {ClaudeToolChoiceTranslator, ClaudeToolTranslator} from "./claude.tool.translators";
 import {injectable} from 'tsyringe';
-import {HoloRequestDefaults, pickDefined} from "@holokai/sdk";
-import type {HoloMessage, HoloRequest, HoloResponseFormat, HoloTool, HoloToolChoice} from "@holokai/types/holo";
-import {BaseTranslator} from "@holokai/sdk/provider";
+import {HoloRequestDefaults, pickDefined} from "@holokai/holo-sdk";
+import type {HoloMessage, HoloRequest, HoloResponseFormat, HoloTool, HoloToolChoice} from "@holokai/holo-types/holo";
+import {BaseTranslator} from "@holokai/holo-sdk/provider";
 import {MessageParam, MessageStreamParams, Tool, ToolChoice} from "@anthropic-ai/sdk/resources/messages/messages";
 
 // Claude request defaults

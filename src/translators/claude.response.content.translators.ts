@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import {injectable} from 'tsyringe';
-import {BaseTranslator} from "@holokai/sdk/provider";
-import type {HoloContent} from "@holokai/types/holo";
+import {BaseTranslator} from "@holokai/holo-sdk/provider";
+import type {HoloContent} from "@holokai/holo-types/holo";
 import {ContentBlock} from "@anthropic-ai/sdk/resources/messages/messages";
 
 @injectable()

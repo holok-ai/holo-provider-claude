@@ -12,7 +12,7 @@
 
 - [x] Extract provider logic from monolith to plugin package
 - [x] Create plugin manifest with configuration schema
-- [x] Migrate to `@holokai/sdk` imports
+- [x] Migrate to `@holokai/holo-sdk` imports
 - [x] Implement `ProviderPlugin` contract
 - [x] Add auto-discovery support
 - [x] Preserve streaming orchestration logic
@@ -37,7 +37,7 @@
 
 **Current State**:
 
-- Plugin imports from `@holokai/sdk` for public APIs
+- Plugin imports from `@holokai/holo-sdk` for public APIs
 - Internal translators still may use legacy type patterns
 - Need to verify all `Record<string, unknown>` instances are removed
 
@@ -52,7 +52,7 @@
 2. **Replace with SDK types**:
     - Tool parameters: Use `HoloJsonSchema` instead of `Record<string, unknown>`
     - Tool arguments: Use `HoloFunctionArguments` instead of flexible types
-    - All Holo types: Import from `@holokai/sdk`
+    - All Holo types: Import from `@holokai/holo-sdk`
 
 3. **Update validators**:
    ```typescript
@@ -63,7 +63,7 @@
    parameters?: HoloJsonSchema
    ```
 
-**Reference**: See [SDK Capability Analysis](../../packages/sdk/docs/CAPABILITY_ANALYSIS.md#type-safety-analysis)
+**Reference**: See [SDK Capability Analysis](../../packages/holo-sdk/docs/CAPABILITY_ANALYSIS.md#type-safety-analysis)
 
 **Impact**: Critical for type safety compliance with Holo spec
 
@@ -121,8 +121,8 @@
 
 **Reference**:
 
-- [Provider Mappings](../../packages/sdk/docs/PROVIDER_MAPPINGS.md#streaming-mappings)
-- [SDK Streaming Docs](../../packages/sdk/docs/README.md#streaming-accumulation)
+- [Provider Mappings](../../packages/holo-sdk/docs/PROVIDER_MAPPINGS.md#streaming-mappings)
+- [SDK Streaming Docs](../../packages/holo-sdk/docs/README.md#streaming-accumulation)
 
 **Impact**: Core functionality for tool calling and multi-block content
 
@@ -189,8 +189,8 @@
    ```
 
 4. **Add validation tests per SDK docs**:
-    - See [SDK README Testing Section](../../packages/sdk/docs/README.md#testing)
-    - Verify all mappings from [Provider Mappings](../../packages/sdk/docs/PROVIDER_MAPPINGS.md)
+    - See [SDK README Testing Section](../../packages/holo-sdk/docs/README.md#testing)
+    - Verify all mappings from [Provider Mappings](../../packages/holo-sdk/docs/PROVIDER_MAPPINGS.md)
 
 **Impact**: Confidence in migration completeness and SDK compliance
 
@@ -236,7 +236,7 @@
     - Any others missing pass-through
 
 **Reference
-**: [Provider Mappings - Raw Event Preservation](../../packages/sdk/docs/PROVIDER_MAPPINGS.md#streaming-response-structures)
+**: [Provider Mappings - Raw Event Preservation](../../packages/holo-sdk/docs/PROVIDER_MAPPINGS.md#streaming-response-structures)
 
 **Impact**: Performance optimization for Claude→Claude streaming (30-50% faster)
 
@@ -317,7 +317,7 @@ export class ClaudeProviderPlugin {
 **Decision Needed**: How should Claude-specific thinking blocks be exposed?
 
 **Reference
-**: [SDK Provider Mappings - Provider-Specific Content](../../packages/sdk/docs/PROVIDER_MAPPINGS.md#provider-specific-content-intentionally-excluded)
+**: [SDK Provider Mappings - Provider-Specific Content](../../packages/holo-sdk/docs/PROVIDER_MAPPINGS.md#provider-specific-content-intentionally-excluded)
 
 ---
 
@@ -430,7 +430,7 @@ This plugin maintains the core translation logic from the monolithic architectur
 
 ### SDK Compliance Checklist
 
-- [x] Uses `@holokai/sdk` imports
+- [x] Uses `@holokai/holo-sdk` imports
 - [ ] No `Record<string, unknown>` in production paths (#SDK-1)
 - [ ] No `any` types in production paths (#SDK-1)
 - [ ] Full round-trip testing (#TEST-1)
@@ -441,9 +441,9 @@ This plugin maintains the core translation logic from the monolithic architectur
 
 **Primary**:
 
-- [SDK Provider Mappings](../../packages/sdk/docs/PROVIDER_MAPPINGS.md) - Authoritative mapping reference
-- [SDK Capability Analysis](../../packages/sdk/docs/CAPABILITY_ANALYSIS.md) - Type safety requirements
-- [SDK Holo Format](../../packages/sdk/docs/HOLO_FORMAT.md) - Format specification
+- [SDK Provider Mappings](../../packages/holo-sdk/docs/PROVIDER_MAPPINGS.md) - Authoritative mapping reference
+- [SDK Capability Analysis](../../packages/holo-sdk/docs/CAPABILITY_ANALYSIS.md) - Type safety requirements
+- [SDK Holo Format](../../packages/holo-sdk/docs/HOLO_FORMAT.md) - Format specification
 
 **Legacy** (Archived):
 
@@ -459,7 +459,7 @@ When picking up a task:
 1. Check SDK documentation first for latest guidance
 2. Write tests before implementation
 3. Update README.md if adding features
-4. Ensure all types come from `@holokai/sdk`
+4. Ensure all types come from `@holokai/holo-sdk`
 5. Add integration tests for user-facing changes
 
 ---

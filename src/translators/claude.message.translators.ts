@@ -1,10 +1,10 @@
 import 'reflect-metadata';
 import {ClaudeContentTranslator} from "./claude.content.translators";
 import {injectable} from 'tsyringe';
-import type {HoloContent, HoloMessage} from "@holokai/types/holo";
-import {BaseTranslator} from "@holokai/sdk/provider";
+import type {HoloContent, HoloMessage} from "@holokai/holo-types/holo";
+import {BaseTranslator} from "@holokai/holo-sdk/provider";
 import {ContentBlockParam, MessageParam} from "@anthropic-ai/sdk/resources/messages/messages";
-import {createStableId} from "@holokai/sdk";
+import {createStableId} from "@holokai/holo-sdk";
 
 @injectable()
 export class ClaudeMessageTranslator extends BaseTranslator<HoloMessage, MessageParam> {

@@ -1,6 +1,6 @@
-import {BaseProvider} from '@holokai/sdk/provider';
-import type {IAuditor, IProviderTranslator, IResponseFactory, ProviderContext} from '@holokai/types/provider';
-import {pickHeadersByPrefix} from '@holokai/sdk';
+import {BaseProvider} from '@holokai/holo-sdk/provider';
+import type {IAuditor, IProviderTranslator, IResponseFactory, ProviderContext} from '@holokai/holo-types/provider';
+import {pickHeadersByPrefix} from '@holokai/holo-sdk';
 import {Anthropic} from '@anthropic-ai/sdk/client';
 import {MessageCreateParamsBase} from '@anthropic-ai/sdk/resources/messages';
 import {ModelInfosPage} from '@anthropic-ai/sdk/resources/models';

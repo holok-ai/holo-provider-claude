@@ -1,9 +1,9 @@
 import 'reflect-metadata';
 
 import {injectable} from 'tsyringe';
-import {pickDefined} from '@holokai/sdk';
-import type {HoloStreamChunk} from '@holokai/types/holo';
-import {StreamTranslator} from "@holokai/sdk/provider";
+import {pickDefined} from '@holokai/holo-sdk';
+import type {HoloStreamChunk} from '@holokai/holo-types/holo';
+import {StreamTranslator} from "@holokai/holo-sdk/provider";
 import {RawContentBlockStartEvent} from "@anthropic-ai/sdk/resources/messages/messages";
 
 @injectable()

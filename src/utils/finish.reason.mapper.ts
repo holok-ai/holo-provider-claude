@@ -1,4 +1,4 @@
-import type {HoloFinishReason} from "@holokai/types/holo";
+import type {HoloFinishReason} from "@holokai/holo-types/holo";
 import {StopReason} from "@anthropic-ai/sdk/resources/messages/messages";
 
 export function mapClaudeFinishReason(reason?: string | null): HoloFinishReason | undefined {

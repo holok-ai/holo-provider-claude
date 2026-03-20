@@ -1,9 +1,9 @@
 import 'reflect-metadata';
 import {ClaudeUsageTranslator} from "./claude.usage.translators";
 import {injectable} from 'tsyringe';
-import {BaseTranslator} from "@holokai/sdk/provider";
-import {pickDefined} from "@holokai/sdk";
-import type {HoloFinishReason, HoloMessage, HoloResponse} from "@holokai/types/holo";
+import {BaseTranslator} from "@holokai/holo-sdk/provider";
+import {pickDefined} from "@holokai/holo-sdk";
+import type {HoloFinishReason, HoloMessage, HoloResponse} from "@holokai/holo-types/holo";
 import {Message, RawMessageStreamEvent} from "@anthropic-ai/sdk/resources/messages/messages";
 import {ClaudeResponseMessageTranslator} from "./claude.response.message.translators";
 

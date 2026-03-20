@@ -2,9 +2,9 @@ import 'reflect-metadata';
 import {injectable} from 'tsyringe';
 import {v4 as uuidv4} from 'uuid';
 import {ClaudeUsageTranslator} from '../claude.usage.translators';
-import {StreamTranslator} from "@holokai/sdk/provider";
-import {pickDefined} from "@holokai/sdk";
-import type {HoloStreamChunk} from "@holokai/types/holo";
+import {StreamTranslator} from "@holokai/holo-sdk/provider";
+import {pickDefined} from "@holokai/holo-sdk";
+import type {HoloStreamChunk} from "@holokai/holo-types/holo";
 import {Message, RawMessageStartEvent} from "@anthropic-ai/sdk/resources/messages/messages";
 
 @injectable()

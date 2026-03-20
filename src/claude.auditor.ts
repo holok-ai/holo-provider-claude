@@ -1,10 +1,10 @@
 import {injectable} from 'tsyringe';
-import {BaseAuditor, extractPromptByRole} from "@holokai/sdk/provider";
-import {extractTextContent, extractTopLevelPrompt, pickDefined} from "@holokai/sdk";
-import type {ProviderDoneEvent, ProviderEvent} from "@holokai/types/provider";
-import type {HoloWorkerRequest, WorkerResponseEnvelope} from "@holokai/types/worker";
-import type {ProviderEnvelope, ProviderResponseMetrics} from "@holokai/types/entities";
-import {FinishReason, ProviderResponseStatus} from "@holokai/types/entities";
+import {BaseAuditor, extractPromptByRole} from "@holokai/holo-sdk/provider";
+import {extractTextContent, extractTopLevelPrompt, pickDefined} from "@holokai/holo-sdk";
+import type {ProviderDoneEvent, ProviderEvent} from "@holokai/holo-types/provider";
+import type {HoloWorkerRequest, WorkerResponseEnvelope} from "@holokai/holo-types/worker";
+import type {ProviderEnvelope, ProviderResponseMetrics} from "@holokai/holo-types/entities";
+import {FinishReason, ProviderResponseStatus} from "@holokai/holo-types/entities";
 import {MessageCreateParamsBase} from "@anthropic-ai/sdk/resources/messages";
 import {Message, MessageStreamParams, MessageTokensCount} from "@anthropic-ai/sdk/resources/messages/messages";
 import {BetaMessageStreamParams} from "@anthropic-ai/sdk/resources/beta/messages/messages";
