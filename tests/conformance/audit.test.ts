@@ -1,5 +1,5 @@
 import {describe, it} from 'vitest';
-import {runAuditContract} from '@holokai/test-sdk';
+import {runAuditContract} from '@holokai/holo-test';
 import messagesStreaming from '../fixtures/messages-simple.streaming.fixture.js';
 import messagesNonStreaming from '../fixtures/messages-simple.nonstreaming.fixture.js';
 

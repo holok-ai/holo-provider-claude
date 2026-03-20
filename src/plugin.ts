@@ -70,7 +70,11 @@ export class ClaudeProviderPlugin extends BasePlugin implements IProviderPlugin 
                 handler: RouteHandler.REQUEST,
                 protocol: {
                     name: ClaudeProtocols.MESSAGES,
-                    capability: ProtocolCapability.CHAT
+                    capability: ProtocolCapability.CHAT,
+                    streamEventSequence: {
+                        ordered: ['message_start', 'content_block_start', 'content_block_delta', 'content_block_stop', 'message_delta', 'message_stop'],
+                        repeatable: ['content_block_start', 'content_block_delta', 'content_block_stop'],
+                    }
                 }
             },
             {

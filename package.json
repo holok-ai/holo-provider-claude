@@ -63,7 +63,7 @@
     "@anthropic-ai/sdk": "^0.78.0"
   },
   "devDependencies": {
-    "@holokai/test-sdk": "*",
+    "@holokai/holo-test": "*",
     "@types/node": "^24.0.11",
     "typescript": "^5.8.3"
   }
