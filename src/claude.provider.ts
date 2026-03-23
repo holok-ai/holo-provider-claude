@@ -55,7 +55,7 @@ export class ClaudeProvider extends BaseProvider<Anthropic, MessageCreateParamsB
                 const tokenParams = payload as MessageCountTokensParams;
                 return {
                     start: async () => {
-                        this.client.messages.countTokens(tokenParams)
+                        return this.client.messages.countTokens(tokenParams);
                     }
                 };
             default:

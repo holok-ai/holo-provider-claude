@@ -5,6 +5,7 @@ import type {ProviderDoneEvent, ProviderEvent} from "@holokai/holo-types/provide
 import type {HoloWorkerRequest, WorkerResponseEnvelope} from "@holokai/holo-types/worker";
 import type {ProviderEnvelope, ProviderResponseMetrics} from "@holokai/holo-types/entities";
 import {FinishReason, ProviderResponseStatus} from "@holokai/holo-types/entities";
+import type {HoloFinishReason, HoloUsage} from "@holokai/holo-types/holo";
 import {MessageCreateParamsBase} from "@anthropic-ai/sdk/resources/messages";
 import {Message, MessageStreamParams, MessageTokensCount} from "@anthropic-ai/sdk/resources/messages/messages";
 import {BetaMessageStreamParams} from "@anthropic-ai/sdk/resources/beta/messages/messages";
@@ -40,25 +41,50 @@ export class ClaudeAuditor extends BaseAuditor {
         };
     }
 
-    protected async mapProviderResponseMetrics(providerEvent: ProviderDoneEvent, protocolName: string) {
-        let message = providerEvent.message as MessageTokensCount | Message;
-        switch (protocolName) {
-            case ClaudeProtocols.COUNT_TOKENS:
-                return pickDefined({
-                    input_tokens: (message as MessageTokensCount).input_tokens,
-                }) as Partial<ProviderResponseMetrics>;
-            default: {
-                const usage = (message as Message).usage;
-                const {input_tokens, output_tokens} = usage;
-
-                return pickDefined({
-                    input_tokens,
-                    output_tokens,
-                    total_tokens: input_tokens + output_tokens,
-                    usage_raw: usage
-                }) as Partial<ProviderResponseMetrics>;
-            }
+    override mapFinishReason(nativeResponse: any, _protocolName?: string): HoloFinishReason {
+        if (!nativeResponse) return 'stop';
+        const stopReason = nativeResponse.stop_reason;
+        switch (stopReason) {
+            case 'end_turn':
+            case 'stop_sequence':
+                return 'stop';
+            case 'tool_use':
+                return 'tool_calls';
+            case 'max_tokens':
+                return 'length';
+            default:
+                return 'stop';
         }
+    }
+
+    override mapUsage(nativeResponse: any, protocolName?: string): HoloUsage {
+        if (!nativeResponse) return {};
+        if (protocolName === ClaudeProtocols.COUNT_TOKENS) {
+            return pickDefined({ input_tokens: nativeResponse.input_tokens });
+        }
+        const usage = nativeResponse.usage;
+        if (!usage) return {};
+        return pickDefined({
+            input_tokens: usage.input_tokens,
+            output_tokens: usage.output_tokens,
+            total_tokens: usage.input_tokens + usage.output_tokens,
+        });
+    }
+
+    protected async mapProviderResponseMetrics(providerEvent: ProviderDoneEvent, protocolName: string) {
+        if (protocolName === ClaudeProtocols.COUNT_TOKENS) {
+            return pickDefined({
+                input_tokens: (providerEvent.message as MessageTokensCount).input_tokens,
+            }) as Partial<ProviderResponseMetrics>;
+        }
+        const message = providerEvent.message as Message;
+        const usage = message.usage;
+        return pickDefined({
+            input_tokens: usage.input_tokens,
+            output_tokens: usage.output_tokens,
+            total_tokens: usage.input_tokens + usage.output_tokens,
+            usage_raw: usage
+        }) as Partial<ProviderResponseMetrics>;
     }
 
     protected async mapResponseStatus(providerEvent: ProviderEvent, envelope: WorkerResponseEnvelope): Promise<ProviderResponseStatus> {
@@ -72,20 +98,7 @@ export class ClaudeAuditor extends BaseAuditor {
     protected async extractFinishReason(providerEvent: ProviderEvent, _envelope: WorkerResponseEnvelope): Promise<FinishReason | undefined> {
         if (providerEvent.type === 'error') return FinishReason.ERROR;
         if (providerEvent.type !== 'done') return undefined;
-
-        const stopReason = providerEvent.message?.stop_reason;
-        switch (stopReason) {
-            case 'end_turn':
-                return FinishReason.STOP;
-            case 'tool_use':
-                return FinishReason.TOOL_CALLS;
-            case 'max_tokens':
-                return FinishReason.LENGTH;
-            case 'stop_sequence':
-                return FinishReason.STOP;
-            default:
-                return FinishReason.STOP;
-        }
+        return this.mapFinishReason(providerEvent.message) as FinishReason;
     }
 
     protected async createProviderEnvelope(

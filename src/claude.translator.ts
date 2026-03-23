@@ -19,8 +19,8 @@ import {
     ClaudeUsageTranslator
 } from "./translators";
 import type {IProviderTranslator} from "@holokai/holo-types/provider";
-import {ClassLogger} from "@holokai/holo-sdk";
-import type {HoloMessage, HoloRequest, HoloResponse, HoloStreamChunk} from "@holokai/holo-types/holo";
+import {ClassLogger, pickDefined} from "@holokai/holo-sdk";
+import type {HoloCountTokensParams, HoloMessage, HoloRequest, HoloResponse, HoloStreamChunk} from "@holokai/holo-types/holo";
 import {
     Message,
     MessageParam,
@@ -102,5 +102,15 @@ export class ClaudeTranslator extends ClassLogger implements IProviderTranslator
 
     async fromHoloStreamChunks(chunks: HoloStreamChunk[]): Promise<unknown> {
         return this.streamTranslator.fromHoloManyArray(chunks);
+    }
+
+    async fromHoloCountTokensRequest(request: HoloCountTokensParams): Promise<any> {
+        const messages = request.messages
+            ? await this.messageTranslator.fromHoloArray(request.messages)
+            : [];
+        return pickDefined({
+            model: request.model,
+            messages,
+        });
     }
 }
