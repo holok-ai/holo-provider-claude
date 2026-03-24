@@ -1,5 +1,5 @@
 import {BaseProvider} from '@holokai/holo-sdk/provider';
-import type {IAuditor, IProviderTranslator, IResponseFactory, ProviderContext} from '@holokai/holo-types/provider';
+import type {DiscoveredModel, IAuditor, IProviderTranslator, IResponseFactory, ProviderContext} from '@holokai/holo-types/provider';
 import {pickHeadersByPrefix} from '@holokai/holo-sdk';
 import {Anthropic} from '@anthropic-ai/sdk/client';
 import {MessageCreateParamsBase} from '@anthropic-ai/sdk/resources/messages';
@@ -22,6 +22,23 @@ export class ClaudeProvider extends BaseProvider<Anthropic, MessageCreateParamsB
 
         response.data = response.data.filter(model => allowedModels.includes(model.id));
         return response;
+    }
+
+    async discoverModels(): Promise<DiscoveredModel[]> {
+        const response = await this.client.models.list({limit: 100});
+        return response.data.map(m => ({
+            name: m.display_name ?? m.id,
+            accessModel: m.id,
+            description: m.display_name && m.display_name !== m.id
+                ? `${m.display_name} (Model ID: ${m.id})`
+                : `AI Model: ${m.id}`,
+            version: m.id.match(/-(\d+\.\d+(?:\.\d+)?)/)?.[1]
+                ?? m.id.match(/-(\d{4})/)?.[1]
+                ?? m.id.match(/-(\d+)$/)?.[1]
+                ?? '1.0',
+            contextLength: 200000,
+            metadata: m as Record<string, any>,
+        }));
     }
 
     async getModelNameFromRequest(payload: MessageCreateParamsBase | MessageCountTokensParams): Promise<string> {
