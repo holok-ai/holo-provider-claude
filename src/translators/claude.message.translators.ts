@@ -27,12 +27,15 @@ export class ClaudeMessageTranslator extends BaseTranslator<HoloMessage, Message
         // Build block content
         const contentBlocks: any[] = [];
 
-        // Translate Holo structured content (once)
+        // Translate Holo structured content (once), skipping tool_call blocks
+        // since those are handled below via source.tool_calls → tool_use blocks
         let translatedBlocks: any[] | undefined;
         if (Array.isArray(source.content) && source.content.length) {
-            translatedBlocks = await Promise.all(source.content.map(c => this.contentTranslator.fromHolo(c)));
-            contentBlocks.push(...translatedBlocks);
-        } else if (typeof source.content === 'string' && (hasToolCalls || source.role === 'tool')) {
+            const nonToolContent = source.content.filter(c => c.type !== 'tool_call');
+            translatedBlocks = await Promise.all(nonToolContent.map(c => this.contentTranslator.fromHolo(c)));
+            contentBlocks.push(...translatedBlocks.filter(b => b && Object.keys(b).length > 0));
+        } else if (typeof source.content === 'string' && hasToolCalls) {
+            // Only add text block for assistant messages with tool calls, not for tool result messages
             contentBlocks.push({type: 'text', text: source.content});
         }
 
