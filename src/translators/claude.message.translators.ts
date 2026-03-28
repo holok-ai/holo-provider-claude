@@ -34,8 +34,7 @@ export class ClaudeMessageTranslator extends BaseTranslator<HoloMessage, Message
             const nonToolContent = source.content.filter(c => c.type !== 'tool_call');
             translatedBlocks = await Promise.all(nonToolContent.map(c => this.contentTranslator.fromHolo(c)));
             contentBlocks.push(...translatedBlocks.filter(b => b && Object.keys(b).length > 0));
-        } else if (typeof source.content === 'string' && hasToolCalls) {
-            // Only add text block for assistant messages with tool calls, not for tool result messages
+        } else if (typeof source.content === 'string' && source.content && hasToolCalls) {
             contentBlocks.push({type: 'text', text: source.content});
         }
 

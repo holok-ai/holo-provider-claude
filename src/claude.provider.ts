@@ -79,7 +79,17 @@ export class ClaudeProvider extends BaseProvider<Anthropic, MessageCreateParamsB
                 const messageParams = payload as MessageCreateParamsBase;
                 if (messageParams.stream) {
                     const s = this.client.messages.stream(messageParams, options);
-                    s.on('streamEvent', (event: RawMessageStreamEvent, _snapshot: Message) => ctx.emitStreamEvent(event));
+                    s.on('streamEvent', (event: RawMessageStreamEvent) => {
+                        if (event.type === 'content_block_start' && event.content_block.type === 'tool_use') {
+                            ctx.emitToolCallDelta(event.index, {id: event.content_block.id, name: event.content_block.name});
+                            return;
+                        }
+                        if (event.type === 'content_block_delta' && event.delta.type === 'input_json_delta') {
+                            ctx.emitToolCallDelta(event.index, {arguments_delta: event.delta.partial_json});
+                            return;
+                        }
+                        ctx.emitStreamEvent(event);
+                    });
                     s.on('text', (delta: string) => ctx.emitTextDelta(delta));
                     return {start: () => s.finalMessage()};
                 }
