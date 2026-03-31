@@ -95,7 +95,7 @@ export class ClaudeProvider extends BaseProvider<Anthropic, MessageCreateParamsB
                 // Non-streaming — set explicit timeout to bypass SDK v0.78+ client-side
                 // max_tokens validation (calculateNonstreamingTimeout throws when timeout == null)
                 const req = {...messageParams, stream: false};
-                const nsOptions = {...options, timeout: 10 * 60 * 1000};
+                const nsOptions = {timeout: 10 * 60 * 1000, ...options};
                 return {
                     start: async () => {
                         const result = await this.client.messages.create(req, nsOptions) as Message;
