@@ -2,8 +2,10 @@ import {describe, it} from 'vitest';
 import {runAuditContract} from '@holokai/holo-test';
 import messagesStreaming from '../fixtures/messages-simple.streaming.fixture.js';
 import messagesNonStreaming from '../fixtures/messages-simple.nonstreaming.fixture.js';
+import toolcallNonStreaming from '../fixtures/messages-toolcall.nonstreaming.fixture.js';
+import toolcallStreaming from '../fixtures/messages-toolcall.streaming.fixture.js';
 
-const fixtures = [messagesStreaming, messagesNonStreaming];
+const fixtures = [messagesStreaming, messagesNonStreaming, toolcallNonStreaming, toolcallStreaming];
 
 describe('claude audit conformance', () => {
     for (const fixture of fixtures) {
