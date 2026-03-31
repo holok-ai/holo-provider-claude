@@ -1,5 +1,11 @@
 # @holokai/holo-provider-claude
 
+## 1.4.3
+
+### Patch Changes
+
+- Fix native passthrough dropping tool call stream events. Remove early return in streaming handler so both tool_call_delta and stream_event are emitted, allowing native wire adapters to pass tool calls through to clients.
+
 ## 1.4.0
 
 ### Minor Changes
