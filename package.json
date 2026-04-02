@@ -1,6 +1,6 @@
 {
   "name": "@holokai/holo-provider-claude",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "type": "module",
   "description": "Claude provider plugin for Holo LLM Gateway",
   "author": "Holokai",
