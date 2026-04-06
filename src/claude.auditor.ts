@@ -15,6 +15,36 @@ import {ClaudeProtocols} from "./plugin";
 export class ClaudeAuditor extends BaseAuditor {
     readonly provider = 'claude';
 
+    override mapFinishReason(nativeResponse: any, _protocolName?: string): HoloFinishReason {
+        if (!nativeResponse) return 'stop';
+        const stopReason = nativeResponse.stop_reason;
+        switch (stopReason) {
+            case 'end_turn':
+            case 'stop_sequence':
+                return 'stop';
+            case 'tool_use':
+                return 'tool_calls';
+            case 'max_tokens':
+                return 'length';
+            default:
+                return 'stop';
+        }
+    }
+
+    override mapUsage(nativeResponse: any, protocolName?: string): HoloUsage {
+        if (!nativeResponse) return {};
+        if (protocolName === ClaudeProtocols.COUNT_TOKENS) {
+            return pickDefined({input_tokens: nativeResponse.input_tokens});
+        }
+        const usage = nativeResponse.usage;
+        if (!usage) return {};
+        return pickDefined({
+            input_tokens: usage.input_tokens,
+            output_tokens: usage.output_tokens,
+            total_tokens: usage.input_tokens + usage.output_tokens,
+        });
+    }
+
     protected async extractRequestOptions(workerRequest: HoloWorkerRequest): Promise<Record<string, any>> {
         const payload = workerRequest.payload as MessageStreamParams | BetaMessageStreamParams;
 
@@ -39,36 +69,6 @@ export class ClaudeAuditor extends BaseAuditor {
             }),
             ...(metadata ?? {}),
         };
-    }
-
-    override mapFinishReason(nativeResponse: any, _protocolName?: string): HoloFinishReason {
-        if (!nativeResponse) return 'stop';
-        const stopReason = nativeResponse.stop_reason;
-        switch (stopReason) {
-            case 'end_turn':
-            case 'stop_sequence':
-                return 'stop';
-            case 'tool_use':
-                return 'tool_calls';
-            case 'max_tokens':
-                return 'length';
-            default:
-                return 'stop';
-        }
-    }
-
-    override mapUsage(nativeResponse: any, protocolName?: string): HoloUsage {
-        if (!nativeResponse) return {};
-        if (protocolName === ClaudeProtocols.COUNT_TOKENS) {
-            return pickDefined({ input_tokens: nativeResponse.input_tokens });
-        }
-        const usage = nativeResponse.usage;
-        if (!usage) return {};
-        return pickDefined({
-            input_tokens: usage.input_tokens,
-            output_tokens: usage.output_tokens,
-            total_tokens: usage.input_tokens + usage.output_tokens,
-        });
     }
 
     protected async mapProviderResponseMetrics(providerEvent: ProviderDoneEvent, protocolName: string) {

@@ -235,7 +235,8 @@ This plugin implements the official Holo format mappings as documented in the SD
 - `presence_penalty` - Not supported
 - `seed` - Not supported
 
-See [SDK Provider Mappings](../../packages/holo-sdk/docs/PROVIDER_MAPPINGS.md#claude--holo-requests) for complete details.
+See [SDK Provider Mappings](../../packages/holo-sdk/docs/PROVIDER_MAPPINGS.md#claude--holo-requests) for complete
+details.
 
 ### Response Mapping: Claude → Holo
 
