@@ -290,16 +290,42 @@ details.
 
 ```typescript
 // Holo
-{ type: 'image', url: 'https://example.com/image.png' }
+{
+    type: 'image', url
+:
+    'https://example.com/image.png'
+}
 
 // Claude
-{ type: 'image', source: { type: 'url', url: 'https://example.com/image.png' } }
+{
+    type: 'image', source
+:
+    {
+        type: 'url', url
+    :
+        'https://example.com/image.png'
+    }
+}
 
 // Holo (base64)
-{ type: 'image', url: 'data:image/png;base64,iVBORw...' }
+{
+    type: 'image', url
+:
+    'data:image/png;base64,iVBORw...'
+}
 
 // Claude (base64)
-{ type: 'image', source: { type: 'base64', media_type: 'image/png', data: 'iVBORw...' } }
+{
+    type: 'image', source
+:
+    {
+        type: 'base64', media_type
+    :
+        'image/png', data
+    :
+        'iVBORw...'
+    }
+}
 ```
 
 #### Tool Calls (Extraction Required)
@@ -460,10 +486,10 @@ import type {
 **Before** (Legacy provider):
 
 ```typescript
-import { HoloTool } from '../../types/holo/requests';
+import {HoloTool} from '../../types/holo/requests';
 
 interface HoloTool {
-  parameters?: Record<string, unknown>; // ❌ Loose typing
+    parameters?: Record<string, unknown>; // ❌ Loose typing
 }
 ```
 
