@@ -1,5 +1,5 @@
 import {BasePlugin, normalizePricingDataset} from '@holokai/holo-sdk/plugin';
-import type {IProviderPlugin, PluginContext, PluginPricingSheet} from '@holokai/holo-types/plugin';
+import type {IProviderPlugin, PluginContext, PluginPricingSheet, PluginSchema} from '@holokai/holo-types/plugin';
 import type {PricingSheetModel} from '@holokai/holo-types/entities';
 import {ProtocolCapability} from "@holokai/holo-types/entities";
 import {manifest} from "./manifest.js";
@@ -41,6 +41,30 @@ export class ClaudeProviderPlugin extends BasePlugin implements IProviderPlugin 
     getProtocolByCapability(capability: ProtocolCapability): string | undefined {
         const route = this.getRoutes().find(r => r.protocol.capability === capability);
         return route?.protocol.name;
+    }
+
+    getSchema(): PluginSchema {
+        return {
+            connection: {
+                type: 'object',
+                properties: {
+                    apiKey: {type: 'string', title: 'API Key', format: 'password'},
+                    baseUrl: {type: 'string', title: 'Base URL', format: 'uri'},
+                },
+                required: ['apiKey'],
+                sensitive: ['apiKey'],
+            },
+            parameters: {
+                type: 'object',
+                properties: {
+                    temperature: {type: 'number', title: 'Temperature', minimum: 0, maximum: 1, default: 1},
+                    max_tokens: {type: 'integer', title: 'Max Tokens', minimum: 1, default: 1024},
+                    top_p: {type: 'number', title: 'Top P', minimum: 0, maximum: 1},
+                    top_k: {type: 'integer', title: 'Top K', minimum: 1},
+                    system: {type: 'string', title: 'System Prompt'},
+                },
+            },
+        };
     }
 
     getCapabilities(): ProviderCapabilities {
