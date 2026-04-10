@@ -52,7 +52,7 @@ export class ClaudeProviderPlugin extends BasePlugin implements IProviderPlugin 
                     baseUrl: {type: 'string', title: 'Base URL', format: 'uri'},
                 },
                 required: ['apiKey'],
-                sensitive: ['apiKey'],
+                encrypted: ['apiKey'],
             },
             parameters: {
                 type: 'object',
