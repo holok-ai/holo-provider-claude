@@ -3,7 +3,7 @@ import 'reflect-metadata';
 import {injectable} from 'tsyringe';
 import {pickDefined} from '@holokai/holo-sdk';
 import type {HoloStreamChunk} from '@holokai/holo-types/holo';
-import {mapClaudeFinishReason, mapHoloFinishReasonToClaude} from '../../utils/finish.reason.mapper.js';
+import {mapClaudeFinishReason, mapHoloFinishReasonToClaude} from '../../utils/finish.reason.mapper';
 import {StreamTranslator} from "@holokai/holo-sdk/provider";
 import {RawMessageDeltaEvent} from "@anthropic-ai/sdk/resources/messages/messages";
 

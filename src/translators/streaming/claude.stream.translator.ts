@@ -7,7 +7,7 @@ import {ClaudeMessageStopEventTranslator} from './claude.message.stop.event.tran
 import {ClaudeContentBlockStartEventTranslator} from './claude.content.block.start.event.translator';
 import {ClaudeContentBlockDeltaEventTranslator} from './claude.content.block.delta.event.translator';
 import {ClaudeContentBlockStopEventTranslator} from './claude.content.block.stop.event.translator';
-import {mapHoloFinishReasonToClaude} from '../../utils/finish.reason.mapper.js';
+import {mapHoloFinishReasonToClaude} from '../../utils/finish.reason.mapper';
 import {StreamTranslator} from "@holokai/holo-sdk/provider";
 import type {HoloStreamChunk} from "@holokai/holo-types/holo";
 import {RawMessageStreamEvent} from "@anthropic-ai/sdk/resources/messages/messages";

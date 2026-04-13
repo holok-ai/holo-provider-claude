@@ -5,7 +5,7 @@
  * Exports the plugin instance as default export per Holo plugin contract.
  */
 
-import {ClaudeProviderPlugin} from './plugin.js';
+import {ClaudeProviderPlugin} from './plugin';
 
 // Export the plugin class for testing/extension
 export {ClaudeProviderPlugin};
